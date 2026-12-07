@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Globe | Country Explorer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-icon">G</div>
+                <span>globe<span class="brand-dot">.</span></span>
+            </div>
+
+            <div class="sidebar-label">MENU</div>
+
+            <a href="#" class="nav-item active">
+                <span>◈</span> Country Explorer
+            </a>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-status">
+                    <span class="status-dot"></span>
+                    API Integration
+                </div>
+                <p>Powered by CountriesNow</p>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+                <div>
+                    <div class="breadcrumb">Dashboard / Explorer</div>
+                    <h2>Country Explorer</h2>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="live-badge">
+                        <span class="status-dot"></span>
+                        Live Data
+                    </div>
+                    <div class="avatar">U</div>
+                </div>
+            </header>
+
+            <!-- HERO SECTION -->
+            <section class="hero">
+                <div class="hero-content">
+                    <span class="eyebrow">DISCOVER THE WORLD</span>
+
+                    <h1>Explore the world,<br>one country at a time.</h1>
+
+                    <p>
+                        Discover countries, explore their ISO codes,
+                        and learn more about every corner of the world.
+                    </p>
+
+                    <div class="hero-search">
+                        <span class="search-icon">⌕</span>
+
+                        <input
+                            type="text"
+                            id="search"
+                            placeholder="Search a country or ISO code..."
+                        >
+
+                        <span class="search-shortcut">LIVE SEARCH</span>
+                    </div>
+                </div>
+
+                <div class="globe-art">🌍</div>
+            </section>
+
+            <!-- STATISTICS -->
+            <section class="stats">
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">🌐</div>
+
+                    <div>
+                        <p>Total Countries</p>
+                        <h2 id="total-count">--</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">✓</div>
+
+                    <div>
+                        <p>Data Status</p>
+                        <h2 id="data-status">Loading</h2>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon purple">⌕</div>
+
+                    <div>
+                        <p>Search Results</p>
+                        <h2 id="result-count">--</h2>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- COUNTRY SECTION -->
+            <section class="countries-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">COUNTRY DIRECTORY</span>
+
+                        <h2>All Countries</h2>
+
+                        <p>
+                            Browse and select a country to see its details.
+                        </p>
+                    </div>
+
+                    <button id="refresh" class="refresh-btn">
+                        ↻ Refresh
+                    </button>
+                </div>
+
+                <!-- API STATUS -->
+                <div id="status" class="status-message">
+                    Loading countries...
+                </div>
+
+                <!-- COUNTRY CARDS -->
+                <div id="country-list" class="country-grid"></div>
+
+                <!-- PAGINATION -->
+                <div id="pagination" class="pagination"></div>
+
+                <!-- EMPTY STATE -->
+                <div id="empty-state" class="empty-state hidden">
+                    <h3>No countries found</h3>
+                    <p>
+                        Try searching for another country or ISO code.
+                    </p>
+                </div>
+
+            </section>
+
+            <!-- FOOTER -->
+            <footer>
+                <p>
+                    © 2026 Globe Explorer. Built with HTML, CSS & JavaScript.
+                </p>
+
+                <p>
+                    Country data provided by CountriesNow API.
+                </p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- COUNTRY DETAILS MODAL -->
+    <div id="modal" class="modal hidden">
+
+        <div class="modal-content">
+
+            <button id="close-modal" class="close-btn">
+                &times;
+            </button>
+
+            <div id="modal-flag" class="modal-flag"></div>
+
+            <span class="eyebrow">COUNTRY INFORMATION</span>
+
+            <h2 id="modal-name">Country Name</h2>
+
+            <div class="detail-grid">
+
+                <div class="detail-box">
+                    <span>ISO 2 CODE</span>
+                    <strong id="modal-iso2">--</strong>
+                </div>
+
+                <div class="detail-box">
+                    <span>ISO 3 CODE</span>
+                    <strong id="modal-iso3">--</strong>
+                </div>
+
+            </div>
+
+            <p class="modal-description">
+                Official country identification codes.
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
